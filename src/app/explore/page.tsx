@@ -3,6 +3,7 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { LiveSearch } from "@/components/ui/live-search";
 
 export default async function ExplorePage({
@@ -172,6 +173,7 @@ export default async function ExplorePage({
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

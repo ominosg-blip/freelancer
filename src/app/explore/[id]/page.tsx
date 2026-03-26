@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -224,6 +225,7 @@ export default async function GigDetailsPage({
 
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

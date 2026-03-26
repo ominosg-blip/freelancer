@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -132,6 +133,17 @@ export default async function ProfilePage({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Main Content: Services */}
           <div className="lg:col-span-2 space-y-8">
+            
+            {/* Bio Section */}
+            {profile.bio && (
+              <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm mb-8">
+                <h2 className="text-xl font-display font-bold text-stone-900 mb-4">About Me</h2>
+                <div className="text-stone-600 leading-relaxed whitespace-pre-wrap">
+                  {profile.bio}
+                </div>
+              </div>
+            )}
+
             <h2 className="text-2xl font-display font-bold text-stone-900 border-b border-stone-200 pb-2">
               Gigs by {profile.first_name}
             </h2>
@@ -223,6 +235,7 @@ export default async function ProfilePage({
         </div>
 
       </main>
+      <Footer />
     </div>
   );
 }

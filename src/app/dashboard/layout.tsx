@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { DashboardNav } from "./DashboardNav";
 
 export default function DashboardLayout({
@@ -15,6 +16,7 @@ export default function DashboardLayout({
       <main className="flex-1 w-full">
         {children}
       </main>
+      <Footer />
     </div>
   );
 }
