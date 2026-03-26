@@ -42,7 +42,7 @@ export function ExploreFilters() {
   };
 
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 sticky top-24">
+    <div className="bg-white p-6 rounded-2xl">
       <div className="flex justify-between items-center mb-6">
         <h3 className="font-bold text-stone-900 text-lg">Filters</h3>
         {Array.from(searchParams.keys()).some(k => k !== 'q' && k !== 'category') && (

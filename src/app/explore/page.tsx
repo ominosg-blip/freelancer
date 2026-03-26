@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { LiveSearch } from "@/components/ui/live-search";
-import { ExploreFilters } from "@/components/explore/ExploreFilters";
 
 export default async function ExplorePage({
   searchParams,
@@ -87,12 +86,7 @@ export default async function ExplorePage({
           />
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar Filters */}
-          <aside className="w-full lg:w-72 flex-shrink-0">
-            <ExploreFilters />
-          </aside>
-
+        <div className="flex flex-col gap-8">
           {/* Main Content Area */}
           <div className="flex-1">
             {/* Categories */}

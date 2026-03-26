@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Code, PenTool, BookOpen, MonitorPlay, GraduationCap, ArrowRight, ShieldCheck, Zap, LineChart } from "lucide-react";
+import { Code, PenTool, BookOpen, MonitorPlay, GraduationCap, ArrowRight, ShieldCheck, Zap, LineChart, SlidersHorizontal } from "lucide-react";
 
 export default function Home() {
   return (
@@ -39,8 +39,15 @@ export default function Home() {
                 type="text"
                 name="q"
                 placeholder="Search for 'Video Editing', 'Python Tutor'..."
-                className="w-full pl-14 pr-4 py-4 md:py-5 rounded-full border-2 border-stone-200 focus:outline-none focus:border-teal-500 text-lg bg-white transition-all text-stone-800 shadow-sm hover:shadow-md"
+                className="w-full pl-14 pr-16 py-4 md:py-5 rounded-full border-2 border-stone-200 focus:outline-none focus:border-teal-500 text-lg bg-white transition-all text-stone-800 shadow-sm hover:shadow-md"
               />
+              <div className="absolute inset-y-0 right-2 flex items-center">
+                <Link href="/explore" title="Advanced Filters">
+                  <Button type="button" variant="ghost" size="icon" className="rounded-full text-stone-400 hover:text-teal-600 hover:bg-teal-50 h-10 w-10 md:h-12 md:w-12">
+                    <SlidersHorizontal className="h-5 w-5 md:h-6 md:w-6" />
+                  </Button>
+                </Link>
+              </div>
             </div>
             <Button type="submit" size="lg" className="rounded-full bg-teal-600 hover:bg-teal-700 text-white px-10 h-14 md:h-auto text-lg w-full sm:w-auto font-medium shadow-md transition-transform active:scale-95">
               Search
