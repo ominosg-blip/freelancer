@@ -1,8 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { sendMessage } from "../actions";
-import { Button } from "@/components/ui/button";
 import RealtimeMessages from "./RealtimeMessages";
 
 export default async function ConversationPage({
@@ -42,10 +40,10 @@ export default async function ConversationPage({
     .order("created_at", { ascending: true });
 
   return (
-    <div className="p-10 flex flex-col pt-0">
+    <div className="p-4 md:p-8 flex flex-col pt-0 h-[calc(100vh-1rem)] overflow-hidden">
       
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-stone-50 py-6 border-b border-stone-200 mb-6 flex items-center justify-between">
+      <div className="shrink-0 z-10 py-6 border-b border-stone-200 mb-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/dashboard/inbox" className="text-stone-500 hover:text-stone-900 font-medium">
             &larr; Back
@@ -62,31 +60,14 @@ export default async function ConversationPage({
       </div>
 
       {/* Messages Feed */}
-      <div className="flex-1 max-w-4xl mx-auto w-full flex flex-col">
-        <div className="flex-1 bg-white rounded-t-2xl border-x border-t border-stone-200 p-6 overflow-y-auto min-h-[50vh] shadow-sm">
+      <div className="flex-1 max-w-4xl mx-auto w-full flex flex-col min-h-0">
+        <div className="flex-1 bg-white border border-stone-200 rounded-2xl shadow-sm flex flex-col overflow-hidden mb-4">
           <RealtimeMessages 
             initialMessages={messages || []} 
             convoId={convoId} 
             currentUserId={user.id} 
+            otherPersonFirstName={otherPerson.first_name}
           />
-        </div>
-
-        {/* Message Input Form */}
-        <div className="bg-white p-4 border border-stone-200 rounded-b-2xl shadow-sm">
-          <form action={sendMessage} className="flex gap-2">
-            <input type="hidden" name="conversationId" value={convoId} />
-            <input 
-              type="text" 
-              name="content"
-              placeholder={`Message ${otherPerson.first_name}...`} 
-              className="flex-1 h-12 bg-stone-50 border-stone-200 rounded-xl px-4 focus:outline-none focus:ring-2 focus:ring-teal-600"
-              autoComplete="off"
-              required
-            />
-            <Button type="submit" className="h-12 px-6 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-medium">
-              Send
-            </Button>
-          </form>
         </div>
       </div>
     </div>

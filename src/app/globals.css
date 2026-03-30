@@ -128,3 +128,19 @@
     @apply font-sans;
   }
 }
+
+@layer utilities {
+  @keyframes typing {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+  .animate-typing {
+    animation: typing 1.4s infinite ease-in-out both;
+  }
+}

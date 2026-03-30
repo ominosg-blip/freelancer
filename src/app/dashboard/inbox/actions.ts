@@ -55,16 +55,23 @@ export async function sendMessage(formData: FormData) {
 
   const conversationId = formData.get("conversationId") as string;
   const content = formData.get("content") as string;
+  const messageId = formData.get("messageId") as string;
 
   if (!content.trim()) return;
 
+  const insertPayload: any = {
+    conversation_id: conversationId,
+    sender_id: user.id,
+    content: content.trim()
+  };
+
+  if (messageId) {
+    insertPayload.id = messageId;
+  }
+
   const { error } = await supabase
     .from("messages")
-    .insert({
-      conversation_id: conversationId,
-      sender_id: user.id,
-      content: content.trim()
-    });
+    .insert(insertPayload);
 
   if (error) {
     throw new Error("Failed to send message: " + error.message);
